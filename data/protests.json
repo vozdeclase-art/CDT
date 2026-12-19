@@ -1,5 +1,283 @@
 {
-  "updated_at": null,
-  "source": "",
-  "items": []
+  "updated_at": "2026-12-19T14:26:00-03:00",
+  "source": "búsqueda web",
+  "items": [
+    {
+      "time": "jueves 17/12 – 31/12 (cronograma de vuelos 22/12–31/12)",
+      "place": "24 aeropuertos del país: Rosario, Salta, Comodoro Rivadavia, Posadas, Jujuy, Resistencia, San Juan, Esquel y Santa Fe, entre otras terminales",
+      "reason": "Paro de los trabajadores de ANAC: aumentos salariales congelados desde dic 2025 y reapertura de paritarias. Huelgas parciales de control terrestre, guiado de aeronaves, salvamento y fiscalización; se garantiza el 75% de vuelos.",
+      "organizers": [
+        "ATE – Rodolfo Aguiar",
+        "ANAC"
+      ],
+      "url": "https://bloomberglinea.com/latinoamerica/argentina/paro-de-ate-en-24-aeropuertos-argentinos-pasa-al-17-de-diciembre-cuales-son-y-que-vuelos-afecta/",
+      "source": "Bloomberg Línea",
+      "confidence": "alta"
+    },
+    {
+      "time": "jueves 17/12 (paro de 24 horas); movilización al Congreso desde las 13:30",
+      "place": "Congreso de la Nación (CABA) y protestas en las principales ciudades del país",
+      "reason": "Paro nacional de 24 horas y movilización para exigir la derogación del DNU 70/23. Coincide con la Marcha Federal Universitaria: Ley de Financiamiento Universitario, recomposición salarial, becas y fondos de las universidades públicas.",
+      "organizers": [
+        "ATE",
+        "Marcha Federal Universitaria"
+      ],
+      "url": "https://eldiariodecatamarca.com.ar/index.php/informacion-general/ate-convoca-a-un-paro-nacional-de-24-horas-en-todo-el-pais-para-este-jueves",
+      "source": "El Diario de Catamarca",
+      "confidence": "alta"
+    },
+    {
+      "time": "lunes 21/12, 10–14 hs",
+      "place": "Todo el país; posibles cortes en accesos y rutas de CABA y rutas nacionales",
+      "reason": "Cese de actividades de 4 horas con asambleas en los lugares de trabajo contra el ajuste, las paritarias libres y la restitución de derechos laborales. Adhieren bancarios, camioneros, CATT, CSIRA, aeronáuticos y ferroviarios; UTA y la Federación de Aceiteros no.",
+      "organizers": [
+        "CGT – Consejo Directivo Nacional"
+      ],
+      "url": "https://www.infobae.com/politica/2026/12/18/el-lunes-habra-paro-escalonado-en-las-lineas-de-subterraneo-y-premetro/",
+      "source": "Infobae",
+      "confidence": "alta"
+    },
+    {
+      "time": "lunes 21/12, 11–15 hs (D y H 11–12; B y C 12–13; E y Premetro 13–14; A 14–15)",
+      "place": "Subte y Premetro de la Ciudad de Buenos Aires (seis líneas)",
+      "reason": "Paro escalonado de una hora por ramal para rechazar el plan de ajuste, la hambre, la persecución y la represión del Gobierno nacional, provincial y de la Ciudad.",
+      "organizers": [
+        "AGTSyP – Asociación Gremial de Trabajadores del Subte y el Premetro"
+      ],
+      "url": "https://noticiasargentinas.com/sociedad/subte--los-metrodelegados-anunciaron-paros-escalonados-en-las-seis-lineas-y-el-premetro_a6b257287384cc2f57ccda992",
+      "source": "Agencia Noticias Argentinas",
+      "confidence": "alta"
+    },
+    {
+      "time": "lunes 21/12 (24 horas); movilización a Aeroparque desde las 11",
+      "place": "Aeroparque Jorge Newbery (desde Costanera y Salguero) y organismos públicos de todo el país",
+      "reason": "Paro nacional de 24 horas con movilización contra el ajuste y la pérdida de poder adquisitivo; alcanza organismos nacionales, provinciales y municipales.",
+      "organizers": [
+        "ATE – Rodolfo Aguiar"
+      ],
+      "url": "https://prensamercosur.org/2026/12/19/argentina-argentina-ate-paro-para-paro-nacional-el-lunes-y-movilizacion-a-aeroparque-en-pleno-conflicto-aeronautico/",
+      "source": "Prensa Mercosur",
+      "confidence": "alta"
+    },
+    {
+      "time": "sábado 19/12, desde las 15",
+      "place": "Buenos Aires: intersección de Av. de Mayo y 9 de Julio → Plaza de Mayo",
+      "reason": "25 años del estallido de diciembre de 2001: homenaje a las víctimas de la represión, memoria y rechazo al ajuste de Milei. Consignas: huelga general, defensa de puestos, recomposición de salarios y jubilaciones.",
+      "organizers": [
+        "Organizaciones sociales, sindicales, estudiantiles y partidos de izquierda",
+        "Coordinar la Bronca",
+        "ARGRA",
+        "SiPreBA"
+      ],
+      "url": "https://www.laarena.com.ar/el-pais/se-cumplieron-25-anos-del-estallido-social-del-2001-2026121910470/",
+      "source": "La Arena",
+      "confidence": "alta"
+    },
+    {
+      "time": "viernes 18/12: 10:00 acto; 17:00 marcha; 18:00 vigilia",
+      "place": "Rosario: Tribunales Provinciales (Balcarce y Pellegrini) → Centro Cultural La Toma (Tucumán 1349) → Monumento Nacional a la Bandera → Parque de la Bandera",
+      "reason": "25 años de la represión de 2001: justicia, memoria y reparación histórica por los 9 asesinados en Santa Fe y los 39 en el país; exigen ley de reparación histórica y rendición de cuentas.",
+      "organizers": [
+        "Familiares de las/os asesinados en Diciembre de 2001",
+        "Asamblea 19 y 20",
+        "Multisectorial 19 y 20 (más de 20 organizaciones)"
+      ],
+      "url": "https://elciudadanoweb.com/gran-movilizacion-con-vigilia-cultural-en-rosario-a-25-anos-del-19-y-20-de-diciembre-del-2001/",
+      "source": "El Ciudadano",
+      "confidence": "alta"
+    },
+    {
+      "time": "viernes 18/12, desde las 18",
+      "place": "Córdoba: Colón y General Paz → zona del Patio Olmos",
+      "reason": "25 años de diciembre de 2001 y reclamo contra el ajuste nacional y provincial: «Fuera Milei», memoria del Argentinazo y respuesta colectiva.",
+      "organizers": [
+        "Polo Obrero",
+        "UEPC-Capital",
+        "Asamblea Ni Una Menos",
+        "Sutna",
+        "Delegados de ATE",
+        "Suoem",
+        "Partido Obrero"
+      ],
+      "url": "https://argentina.indymedia.org/2026/12/17/que-se-vayan-todos-a-25-anos-del-19-y-20-de-diciembre-vuelven-las-convocatorias-a-las-calles/",
+      "source": "Indymedia Argentina",
+      "confidence": "alta"
+    },
+    {
+      "time": "sábado 19/12, 10:30",
+      "place": "Neuquén capital: Monumento a San Martín",
+      "reason": "Conmemoración de los 25 años de las jornadas de diciembre de 2001.",
+      "organizers": [
+        "Organizaciones sindicales, sociales y políticas"
+      ],
+      "url": "https://somoscitrica.com/a-25-anos-del-estallido-de-2001-habra-marchas-y-homenajes-a-las-victimas-de-la-represion/",
+      "source": "Somos Citrica",
+      "confidence": "media"
+    },
+    {
+      "time": "jueves 17/12, 17:00",
+      "place": "Bariloche (movilización nacional con epicentro en Bariloche)",
+      "reason": "Reclamo de recomposición salarial, estabilidad laboral y régimen jubilatorio diferencial para brigadistas de Parques Nacionales y del SNMF. Advirtieron el vaciamiento: menos de 400 brigadistas para los 600–700 necesarios ante la temporada de incendios.",
+      "organizers": [
+        "APN – Administración de Parques Nacionales",
+        "SNMF – Servicio Nacional de Manejo del Fuego",
+        "ATE Bariloche"
+      ],
+      "url": "https://www.perfil.com/sociedad/brigadistas-de-parques-nacionales-denuncian-un-vaciamiento-de-cara-al-verano-an7ou2d9oxpc",
+      "source": "Perfil",
+      "confidence": "alta"
+    },
+    {
+      "time": "jueves 17/12, desde las 8:00",
+      "place": "Estación San Pedrito, Línea A del Subte (Ciudad de Buenos Aires)",
+      "reason": "Apertura de molinetes para que los usuarios viajen sin pagar el boleto en reclamo de descuentos indebidos en haberes y devolución del dinero retenido por la concesionaria Emova.",
+      "organizers": [
+        "AGTSyP – Metrodelegados"
+      ],
+      "url": "https://tn.com.ar/sociedad/2026/12/17/subte-metrodelegados-liberan-los-molinetes-en-una-estacion-de-la-linea-a-por-reclamos-salariales/",
+      "source": "TN",
+      "confidence": "alta"
+    },
+    {
+      "time": "jueves 17/12 (paro de 24 horas)",
+      "place": "La Plata y distintos puntos del país; movilización al Congreso de la Nación",
+      "reason": "Huelga de 24 horas y movilización al Congreso por el escenario presupuestario, el financiamiento de la educación superior y el tratamiento del Presupuesto 2027 en el Senado.",
+      "organizers": [
+        "FATUN",
+        "ATULP"
+      ],
+      "url": "https://www.0221.com.ar/universidad/los-nodocentes-la-unlp-confirmaron-un-nuevo-paro-medio-del-debate-el-presupuesto-2027-n138445",
+      "source": "0221",
+      "confidence": "alta"
+    },
+    {
+      "time": "jueves 17/12; concentración frente al Congreso a las 13:00",
+      "place": "Congreso de la Nación (CABA) y distintos puntos del país",
+      "reason": "Paro sin asistencia al lugar de trabajo y concentración por el ajuste presupuestario, el deterioro salarial y el incumplimiento de la Ley de Financiamiento Universitario durante el debate del Presupuesto 2027.",
+      "organizers": [
+        "FSUN",
+        "CIN",
+        "FUA",
+        "Conadu Histórica",
+        "Docentes y nodocentes de la UNER"
+      ],
+      "url": "https://www.unoentrerios.com.ar/docentes-y-nodocentes-universitarios-paran-contra-el-ajuste-presupuestario-n10298076.html/amp",
+      "source": "Uno Entre Ríos",
+      "confidence": "alta"
+    },
+    {
+      "time": "jueves 17/12, 10:00 → viernes 18/12, 10:00 (vigilia de 24 horas)",
+      "place": "Av. Maipú, frente a la Quinta de Olivos (Vicente López)",
+      "reason": "Vigilia de 24 horas por la pérdida de poder adquisitivo: aumento de emergencia, actualización del bono, restitución de la moratoria previsional y cobertura del 100% de medicamentos y prestaciones del PAMI. La Policía Federal impidió instalar un gazebo y advirtió un posible desalojo.",
+      "organizers": [
+        "Jubiladxs Quinta de Olivos"
+      ],
+      "url": "https://www.perfil.com/sociedad/tension-en-la-quinta-de-olivos-la-policia-impidio-el-acampe-de-jubilados-y-amenaza-con-desalojarlos-aUFmw3v1rGas",
+      "source": "Perfil",
+      "confidence": "alta"
+    },
+    {
+      "time": "miércoles 16/12, mañana (cortes desde la mañana y pasadas las 11)",
+      "place": "La Plata: rotonda 25 y 520; Camino General Belgrano y 516",
+      "reason": "«La Navidad de los Sin Pan»: cortes y manifestaciones frente a hipermercados y mayoristas para reclamar alimentos y canastas para la previa de las Fiestas. La medida se replicó en más de 500 puntos del país.",
+      "organizers": [
+        "Organizaciones sociales nacionales"
+      ],
+      "url": "https://www.examedia.com.ar/portada/post/88439725",
+      "source": "El Dia (Examedia)",
+      "confidence": "media"
+    },
+    {
+      "time": "viernes 18/12 (día completo)",
+      "place": "Mar del Plata (General Pueyrredón): centro y cruce de Córdoba y Rivadavia, frente al Carrefour",
+      "reason": "Marcha y ocupación para exigir la entrega de cajas navideñas a familias vulnerables y refuerzos alimentarios para comedores y merenderos.",
+      "organizers": [
+        "Barrios de Pie",
+        "Movimiento Teresa Rodríguez",
+        "Polo Obrero"
+      ],
+      "url": "https://elretratodehoy.com.ar/2026/12/18/organizaciones-sociales-cortaron-el-microcentro-en-reclamo-de-canastas-navidenas-y-alimentos/",
+      "source": "El Retrato de Hoy",
+      "confidence": "alta"
+    },
+    {
+      "time": "viernes 18/12, desde las 14:00",
+      "place": "Rosario: cabecera del puente Rosario–Victoria (extremo norte)",
+      "reason": "Protesta y corte de la conexión a Victoria hasta que se apruebe la ley de Humedales y cesen las quemas intencionales.",
+      "organizers": [
+        "Multisectorial por los Humedales"
+      ],
+      "url": "https://elciudadanoweb.com/la-multisectorial-por-los-humedales-profunda-sus-protestas-y-corto-el-puente-rosario-victoria/",
+      "source": "El Ciudadano",
+      "confidence": "alta"
+    },
+    {
+      "time": "viernes 18/12",
+      "place": "Rosario: Plaza San Martín, recorrido por Boulevard Oroño",
+      "reason": "Masiva marcha contra la violencia policial y el accionar de las fuerzas de seguridad; exigen justicia y memoria por las víctimas.",
+      "organizers": [
+        "Multisectorial contra la Violencia Institucional",
+        "Familiares de víctimas"
+      ],
+      "url": "https://elciudadanoweb.com/que-rosario-sea-una-ciudad-vivible-sin-humo-ni-plomo-masiva-marcha-contra-el-gatillo-facil/",
+      "source": "El Ciudadano",
+      "confidence": "alta"
+    },
+    {
+      "time": "viernes 18/12",
+      "place": "Posadas: puertas del Concejo Deliberante",
+      "reason": "Caravana y bocinazos para exigir controles a los autos que operan con aplicaciones digitales y plantear un ultimátum sobre la carga fiscal.",
+      "organizers": [
+        "Taxistas de Posadas"
+      ],
+      "url": "https://prensamercosur.org/2026/12/18/argentina-taxistas-de-posadas-reclaman-controles-a-las-aplicaciones-frente-al-concejo-deliberante/",
+      "source": "Prensa Mercosur",
+      "confidence": "media"
+    },
+    {
+      "time": "viernes 18/12",
+      "place": "Parque Industrial Sur, San Luis (rotonda de ingreso)",
+      "reason": "Bloqueo del ingreso a la fábrica por la eliminación del cuarto turno; el gremio advirtió que podría volver a manifestarse el 23 y 24/12.",
+      "organizers": [
+        "Trabajadores de Polimetal",
+        "UOM – Unión Obrera Metalúrgica"
+      ],
+      "url": "https://m24digital.com/polimetal-trabajadores-cortaron-el-ingreso-al-parque-industrial-sur/",
+      "source": "M24Digital",
+      "confidence": "alta"
+    },
+    {
+      "time": "miércoles 16/12, 9–12 hs",
+      "place": "San Miguel de Tucumán: dos puntos de concentración",
+      "reason": "Medida de fuerza de repartidores de PedidosYa, con dos puntos de concentración y sin entregas.",
+      "organizers": [
+        "Repartidores de PedidosYa"
+      ],
+      "url": "https://www.lv12.com.ar/paro-a44644",
+      "source": "LV12",
+      "confidence": "media"
+    },
+    {
+      "time": "miércoles 16/12, 12:00",
+      "place": "Plaza Independencia, San Miguel de Tucumán",
+      "reason": "Movilización frente a los controles municipales por la falta de inscripción en el Padrón Municipal Digital de propietarios de vehículos y conductores.",
+      "organizers": [
+        "Conductores de Uber, DiDi y Cabify"
+      ],
+      "url": "https://gnnoticias.com.ar/sociedad/choferes-de-uber-didi-y-cabify-protestan-este-miercoles-al-mediodia-en-plaza-independencia",
+      "source": "GN Noticias",
+      "confidence": "alta"
+    },
+    {
+      "time": "lunes 21/12",
+      "place": "Santa Cruz (paro provincial)",
+      "reason": "Adhesión al paro nacional de la CGT; reclamo por pérdida de poder adquisitivo, colapso del sistema de salud y condiciones laborales.",
+      "organizers": [
+        "UPCN – Unión del Personal Civil de la Nación, seccional Santa Cruz"
+      ],
+      "url": "https://www.examedia.com.ar/portada/post/88453499",
+      "source": "Examedia",
+      "confidence": "media"
+    }
+  ]
 }
