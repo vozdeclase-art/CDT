@@ -7,12 +7,9 @@ const STATUS = document.getElementById('status');
 
 let items = [];
 
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-}[c]));
-
 const haystack = (it) => [
-  it.time, it.place, it.reason, Array.isArray(it.organizers) ? it.organizers.join(' ') : it.organizers,
+  it.time, it.place, it.reason,
+  Array.isArray(it.organizers) ? it.organizers.join(' ') : it.organizers,
 ].join(' ').toLowerCase();
 
 function render() {
@@ -24,7 +21,7 @@ function render() {
   if (filtered.length === 0) {
     EMPTY.hidden = false;
     EMPTY.textContent = items.length === 0
-      ? 'No hay protestas cargadas para hoy todavía.'
+      ? 'No hay protestas cargadas todavía.'
       : 'Ninguna coincidencia con esa búsqueda.';
     return;
   }
@@ -37,12 +34,34 @@ function render() {
       ? it.organizers.filter(Boolean).join(' · ')
       : (it.organizers || '—');
 
-    for (const [value, cls] of [[it.time || '—', 'time'], [it.place || '—', ''], [it.reason || '—', ''], [organizers || '—', '']]) {
+    const cells = [it.time || '—', it.place || '—', it.reason || '—', organizers, ''];
+
+    cells.forEach((value, i) => {
       const td = document.createElement('td');
-      if (cls) td.className = cls;
-      td.textContent = value;
+      if (i === 0) td.className = 'time';
+      if (i === 4) {
+        if (it.url) {
+          const a = document.createElement('a');
+          a.href = it.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = it.source || 'fuente';
+          td.appendChild(a);
+        } else {
+          td.textContent = it.source || '—';
+        }
+        if (it.confidence === 'baja') {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = 'verificar';
+          td.appendChild(badge);
+        }
+      } else {
+        td.textContent = value;
+      }
       tr.appendChild(td);
-    }
+    });
+
     ROWS.appendChild(tr);
   }
 }
@@ -58,7 +77,7 @@ async function load() {
       : 'Sin actualizar';
     SOURCE.textContent = data.source || '—';
     STATUS.className = '';
-    STATUS.textContent = items.length ? `· ${items.length} protestas` : '· sin datos';
+    STATUS.textContent = items.length ? `· ${items.length} resultados` : '· sin datos';
   } catch (err) {
     STATUS.className = 'error';
     STATUS.textContent = '· no se pudieron cargar los datos';
