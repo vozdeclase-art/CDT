@@ -4,8 +4,28 @@ const Q = document.getElementById('q');
 const UPDATED = document.getElementById('updated');
 const SOURCE = document.getElementById('source');
 const STATUS = document.getElementById('status');
+const DATE_INPUT = document.getElementById('date');
+const DAYLABEL = document.getElementById('daylabel');
+
+const TZ = 'America/Argentina/Buenos Aires';
+const todayISO = () => new Intl.DateTimeFormat('en-CA', {
+  timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
+
+function addDays(iso, n) {
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function fmtDay(iso) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('es-AR', {
+    weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
+  });
+}
 
 let items = [];
+let selectedDate = todayISO();
 
 const haystack = (it) => [
   it.time, it.place, it.type, it.reason, it.detail,
@@ -26,8 +46,16 @@ function summarize(text, max = 220) {
 
 function render() {
   const q = Q.value.trim().toLowerCase();
-  const filtered = q ? items.filter((it) => haystack(it).includes(q)) : items;
+  const byDate = items.filter((it) => {
+    if (!it.date) return false;
+    if (it.date === selectedDate) return true;
+    if (it.dateEnd && selectedDate >= it.date && selectedDate <= it.dateEnd) return true;
+    return false;
+  });
+  const filtered = byDate.filter((it) => !q || haystack(it).includes(q));
 
+  DAYLABEL.textContent = `${fmtDay(selectedDate)} · ${byDate.length} actividad(ies)`;
+  STATUS.textContent = filtered.length ? `· ${filtered.length} mostrados` : '';
   ROWS.replaceChildren();
 
   if (filtered.length === 0) {
@@ -121,6 +149,18 @@ async function load() {
   render();
 }
 
+function setDate(iso) {
+  selectedDate = iso;
+  DATE_INPUT.value = iso;
+  render();
+}
+
+DATE_INPUT.addEventListener('change', () => {
+  if (DATE_INPUT.value) setDate(DATE_INPUT.value);
+});
+document.getElementById('prevDay').addEventListener('click', () => setDate(addDays(selectedDate, -1)));
+document.getElementById('nextDay').addEventListener('click', () => setDate(addDays(selectedDate, 1)));
+document.getElementById('todayBtn').addEventListener('click', () => setDate(todayISO()));
 Q.addEventListener('input', render);
-load();
+setDate(todayISO());
 setInterval(load, 5 * 60 * 1000);
