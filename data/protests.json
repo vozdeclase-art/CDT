@@ -1,5 +1,36 @@
 {
-  "updated_at": null,
-  "source": "",
-  "items": []
+  "updated_at": "2026-12-19T17:21:45.263Z",
+  "source": "Google Noticias",
+  "items": [
+    {
+      "time": "",
+      "place": "",
+      "reason": "Paro y movilización nacional de universidades públicas en Argentina",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZmliUUx1SlItd2ViTlc4QWRHcG94YW82SHdIekVjVy1TaDBNdkRVbm9KenZ3MXBlQzI3b3V3akpLcGMtQlVzb1QzbWlhZUdBcThSaU5fOXZkc3ozc3hMbHgteHo3dGJ4aU9qZkZ2STI1MkhhY3VXNTJiZGkyVkwxVS1Rcjh6YzdwX2JORDBsR28yVzgxeTRVMXdSX0VkSTM2d0pzdHZjOTI0WG1K?oc=5",
+      "foundAt": "2026-12-19T17:21:43.005Z",
+      "confidence": "baja"
+    },
+    {
+      "time": "",
+      "place": "Rosario",
+      "reason": "A 25 años del estallido de 2001: gremios del transporte marcharán este sábado en Rosario, realizarán un acto y una olla popular",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOZ1RramVLT0xhbjlzTkhjMS1vc0NReXZ4Zm9tUzZLQ2tJeDBQQjRzcnQ1d1ZPR1VmOUxEQWFJWF9XbU9sTmJTZWF4TEJoVlpBSlUyUjgzaW1odm9CM0VjWDJXZnhBeUJJblc5aWoyWVZlM3BiOXlGOXVGWTJSRjhRdVY3V2VlbDdhSE5PQWRnSVZ5ZkJIUmxEUkdSeVk1WldteWFadVE1YThnY3gtc2JSSDlKQm9XSlFEanNkbWtlcEV1NjlsNG8tWEVKVmpETG9uWlJ2NzZfVFVNR2lvQU42aUVtTzgwWlV1VEQwNWEwVHk2cm1wbUUtYmZxRWJWQUNlaXdrcA?oc=5",
+      "foundAt": "2026-12-19T17:21:43.518Z",
+      "confidence": "media"
+    },
+    {
+      "time": "",
+      "place": "",
+      "reason": "Argentina — ARGENTINA: ATE para paro nacional el lunes y movilización a Aeroparque en pleno conflicto aeronáutico",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNa2kwTHprUTRZYW5ka3RocXMwWm9JYXRnQWJrSDdEUHFNeV95a3plX001aC1GbThtWTFYVERwNVUwTVF6YVdPVWQ1aWZPWF80VV9NWURRX2ZYcjJNUnRIejlmRXd4aWJFcWFhSlRPbURKaUhKSU5id3hibkl0bnhERWE4dDhmRWJ5SmJ4WjhqQ3NVN3hESTliSzYxakdWMWlxbV95MjhfeS1YbXpPcXZza2FocEp3UHh3bGZqUU5TRk5JelAxUkJlak1rVjFOLWlrQ1hDUElDSzRBRHBxdEhPeG84QQ?oc=5",
+      "foundAt": "2026-12-19T17:21:43.807Z",
+      "confidence": "baja"
+    }
+  ]
 }
