@@ -65,3 +65,15 @@ footer { padding: 0 20px 32px; color: var(--muted); font-size: .85rem; }
 footer p { margin: 0; }
 
 #status.error { color: #ff8b8b; }
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #3a2f18;
+  color: var(--accent);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
