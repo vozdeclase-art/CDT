@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDT — Protestas del día</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Protestas del día</h1>
+    <p class="meta">
+      <span id="updated">Cargando datos…</span>
+      <span id="status" role="status"></span>
+    </p>
+    <input id="q" type="search" placeholder="Buscar por lugar, hora, motivo o quién convoca…" autocomplete="off">
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Hora</th>
+          <th scope="col">Lugar</th>
+          <th scope="col">Motivo</th>
+          <th scope="col">Convoca</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>No hay protestas cargadas para hoy todavía.</p>
+  </main>
+
+  <footer>
+    <p>Datos: <span id="source">—</span>. La tabla se filtra en el navegador.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
