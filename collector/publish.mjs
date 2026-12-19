@@ -8,13 +8,16 @@ const CORE = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const FILE = 'data/protests.json';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-const env = fs.readFileSync('/data/user/0/com.hermes247.app/files/home/.hermes/.env', 'utf8');
-const match = env.match(/^GITHUB_TOKEN=(.*)$/m);
-if (!match) {
-  console.error('GITHUB_TOKEN no configurado');
-  process.exit(1);
+let token = (process.env.GITHUB_TOKEN || '').trim();
+if (!token) {
+  const env = fs.readFileSync('/data/user/0/com.hermes247.app/files/home/.hermes/.env', 'utf8');
+  const match = env.match(/^GITHUB_TOKEN=(.*)$/m);
+  if (!match) {
+    console.error('GITHUB_TOKEN no configurado');
+    process.exit(1);
+  }
+  token = match[1].trim().replace(/^"+|"+$/g, '');
 }
-const token = match[1].trim().replace(/^"+|"+$/g, '');
 
 const headers = {
   Authorization: 'Bearer ' + token,
