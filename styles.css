@@ -66,6 +66,18 @@ footer p { margin: 0; }
 
 #status.error { color: #ff8b8b; }
 
+.detail { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+
+.link {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
 .badge {
   display: inline-block;
   margin-left: 8px;
