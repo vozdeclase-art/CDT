@@ -89,3 +89,50 @@ footer p { margin: 0; }
   text-transform: uppercase;
   letter-spacing: .03em;
 }
+
+.datebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.datebar input[type="date"] {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0f1216;
+  color: var(--text);
+}
+
+.nav {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  main { padding: 14px 14px 32px; }
+  table { min-width: 0; }
+  thead { display: none; }
+  tr, td { display: block; width: 100%; }
+  tr { margin-bottom: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+  td { display: block; padding: 5px 0; border: 0; }
+  td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  td.time { white-space: normal; }
+}
