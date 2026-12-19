@@ -8,9 +8,21 @@ const STATUS = document.getElementById('status');
 let items = [];
 
 const haystack = (it) => [
-  it.time, it.place, it.reason,
+  it.time, it.place, it.type, it.reason, it.detail,
   Array.isArray(it.organizers) ? it.organizers.join(' ') : it.organizers,
 ].join(' ').toLowerCase();
+
+function summarize(text, max = 220) {
+  const t = String(text ?? '').trim();
+  if (!t) return { summary: '—', detail: '' };
+  if (t.length <= max) return { summary: t, detail: '' };
+
+  const cut = t.slice(0, max);
+  const ends = [cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf(': ')].filter((i) => i > 80);
+  const idx = ends.length ? Math.max(...ends) : -1;
+  const end = idx > 0 ? idx + 1 : max;
+  return { summary: t.slice(0, end).trim(), detail: t };
+}
 
 function render() {
   const q = Q.value.trim().toLowerCase();
@@ -34,34 +46,57 @@ function render() {
       ? it.organizers.filter(Boolean).join(' · ')
       : (it.organizers || '—');
 
-    const cells = [it.time || '—', it.place || '—', it.reason || '—', organizers, ''];
+    const timeTd = document.createElement('td');
+    timeTd.className = 'time';
+    timeTd.textContent = it.time || '—';
 
-    cells.forEach((value, i) => {
-      const td = document.createElement('td');
-      if (i === 0) td.className = 'time';
-      if (i === 4) {
-        if (it.url) {
-          const a = document.createElement('a');
-          a.href = it.url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.textContent = it.source || 'fuente';
-          td.appendChild(a);
-        } else {
-          td.textContent = it.source || '—';
-        }
-        if (it.confidence === 'baja') {
-          const badge = document.createElement('span');
-          badge.className = 'badge';
-          badge.textContent = 'verificar';
-          td.appendChild(badge);
-        }
-      } else {
-        td.textContent = value;
-      }
-      tr.appendChild(td);
-    });
+    const placeTd = document.createElement('td');
+    placeTd.textContent = it.place || '—';
 
+    const typeTd = document.createElement('td');
+    typeTd.textContent = it.type || '—';
+
+    const reasonTd = document.createElement('td');
+    const { summary, detail } = summarize(it.reason);
+    reasonTd.textContent = summary;
+    if (it.detail && it.detail !== it.reason) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'link';
+      btn.textContent = 'más';
+      const box = document.createElement('div');
+      box.className = 'detail';
+      box.hidden = true;
+      box.textContent = it.detail;
+      btn.addEventListener('click', () => {
+        box.hidden = !box.hidden;
+        btn.textContent = box.hidden ? 'más' : 'menos';
+      });
+      reasonTd.append(btn, box);
+    }
+
+    const orgTd = document.createElement('td');
+    orgTd.textContent = organizers;
+
+    const srcTd = document.createElement('td');
+    if (it.url) {
+      const a = document.createElement('a');
+      a.href = it.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = it.source || 'fuente';
+      srcTd.appendChild(a);
+    } else {
+      srcTd.textContent = it.source || '—';
+    }
+    if (it.confidence === 'baja') {
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = 'verificar';
+      srcTd.appendChild(badge);
+    }
+
+    tr.append(timeTd, placeTd, typeTd, reasonTd, orgTd, srcTd);
     ROWS.appendChild(tr);
   }
 }
