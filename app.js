@@ -163,4 +163,5 @@ document.getElementById('nextDay').addEventListener('click', () => setDate(addDa
 document.getElementById('todayBtn').addEventListener('click', () => setDate(todayISO()));
 Q.addEventListener('input', render);
 setDate(todayISO());
+load();
 setInterval(load, 5 * 60 * 1000);
