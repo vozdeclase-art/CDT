@@ -65,9 +65,11 @@ function render() {
 
   if (filtered.length === 0) {
     EMPTY.hidden = false;
-    EMPTY.textContent = items.length === 0
-      ? 'No hay protestas cargadas todavía.'
-      : 'Ninguna coincidencia con esa búsqueda.';
+    EMPTY.textContent = q
+      ? 'Ninguna coincidencia con esa búsqueda.'
+      : (items.length === 0
+        ? 'No hay protestas cargadas todavía.'
+        : 'No hay protestas cargadas para esta fecha.');
     return;
   }
 
