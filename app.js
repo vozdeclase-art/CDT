@@ -13,10 +13,7 @@ window.addEventListener('error', (e) => {
   if (el) el.textContent = 'Error: ' + (e.message || 'fallo de script');
 });
 
-const TZ = 'America/Argentina/Buenos Aires';
-const todayISO = () => new Intl.DateTimeFormat('en-CA', {
-  timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
-}).format(new Date());
+const todayISO = () => new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
 
 function addDays(iso, n) {
   const d = new Date(iso + 'T12:00:00');
@@ -25,7 +22,8 @@ function addDays(iso, n) {
 }
 
 function fmtDay(iso) {
-  return new Date(iso + 'T12:00:00').toLocaleDateString('es-AR', {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('es-AR', {
     weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
   });
 }
@@ -67,9 +65,11 @@ function render() {
 
   if (filtered.length === 0) {
     EMPTY.hidden = false;
-    EMPTY.textContent = items.length === 0
-      ? 'No hay protestas cargadas todavía.'
-      : 'Ninguna coincidencia con esa búsqueda.';
+    EMPTY.textContent = q
+      ? 'Ninguna coincidencia con esa búsqueda.'
+      : (items.length === 0
+        ? 'No hay protestas cargadas todavía.'
+        : 'No hay protestas cargadas para esta fecha.');
     return;
   }
 
