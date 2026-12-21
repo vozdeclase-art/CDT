@@ -32,6 +32,13 @@ async function remoteSha() {
   return data.sha;
 }
 
+function norm(s) {
+  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+}
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const valid = (it) => it && typeof it === 'object' && DATE_RE.test(it.date || '');
+const key = (it) => (it.url ? 'url:' + norm(it.url) : 'k:' + [it.date, norm(it.place), norm(it.reason)].join('|'));
+
 async function main() {
   const collected = await collect();
   if (!collected) {
@@ -39,19 +46,36 @@ async function main() {
     return;
   }
 
-  const next = {
-    updated_at: new Date().toISOString(),
-    source: collected.source,
-    items: collected.items,
-  };
-  const nextText = JSON.stringify(next, null, 2) + '\n';
-
   const localPath = path.join(ROOT, FILE);
   const local = fs.existsSync(localPath) ? fs.readFileSync(localPath, 'utf8') : null;
-  if (local === nextText) {
+  let previous = { items: [] };
+  try { previous = local ? JSON.parse(local) : { items: [] }; } catch { previous = { items: [] }; }
+  const existing = Array.isArray(previous.items) ? previous.items : [];
+  const kept = existing.filter(valid);
+  const seen = new Set(kept.map(key));
+  const added = [];
+  for (const it of collected.items) {
+    if (!valid(it)) continue;
+    const k = key(it);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    added.push(it);
+  }
+
+  const unchanged = added.length === 0
+    && kept.length === existing.length
+    && kept.every((it, i) => it === existing[i]);
+  if (unchanged) {
     console.log('sin cambios');
     return;
   }
+
+  const next = {
+    updated_at: new Date().toISOString(),
+    source: collected.source,
+    items: [...kept, ...added],
+  };
+  const nextText = JSON.stringify(next, null, 2) + '\n';
 
   const body = {
     message: `chore: datos de protestas (${new Date().toISOString().slice(0, 10)})`,
@@ -72,7 +96,7 @@ async function main() {
   }
 
   fs.writeFileSync(localPath, nextText);
-  console.log('publicadas', collected.items.length, 'filas desde', collected.source);
+  console.log('publicadas', added.length, 'nuevas;', next.items.length, 'totales desde', collected.source);
 }
 
 main().catch((err) => {
