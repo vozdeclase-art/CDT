@@ -16,6 +16,12 @@ No hay una API oficial única de protestas en Argentina. El sitio **no inventa f
 
 La carga automática corre cada 8 horas en GitHub Actions y se fusiona con lo que ya hay. Si una fila no tiene fecha o ya está, se descarta; las existentes se conservan. `sources.json` quedó vacío y no se usa.
 
+## Diseño
+
+- Columnas: Fecha, Horario, Lugar, Tipo, Motivo, Convoca y Fuente.
+- El tipo se muestra en mayúsculas con un icono: PARO, MARCHA, MANIFESTACIÓN, ACTO, TOMA/ACAMPE o PICETE.
+- Cada convocante aparece con un avatar/monograma. Para usar un logo real, agregá el archivo en `logos/` y sumá su ruta a `LOGO_FILES` en `app.v4.js`.
+
 ## Publicación automática
 
 Un job se ejecuta cada 8 horas, ejecuta el colector y commitea el cambio por API si hubo cambios.
