@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T13:05:30.912Z",
+  "updated_at": "2026-12-21T17:22:38.583Z",
   "source": "Google Noticias",
   "items": [
     {
@@ -1132,6 +1132,28 @@
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdmZ0aW5ZNHRhbGxuSTAtTGVtdTBTcnJsdFVNd3kzN0dmU29VbzlSaFdOQldFZ1pBMmIwZzE3TVUzdU5IaUVTZDROSzVtVTFuWjg2TGlkMkNwYjFtaDh0c3ZrLXVJTmpuaDU4blBJdEQtSzdVWlVhVnYwdV9sMkpkRWRTaEN0U05kMm1xMlNkOE9YT09kanUzanFVWHc5TDFpcDV4WTVHTFNJeVphYnY1Vnk0SkNmemhJdFE?oc=5",
       "foundAt": "2026-12-21T13:05:30.892Z",
       "confidence": "baja"
+    },
+    {
+      "date": "2026-12-21",
+      "time": "",
+      "place": "",
+      "reason": "Argentina: CGT encabeza nueva jornada de protestas contra Gobierno de Javier Milei",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5UN1VzOXF3b25jTFVTcV94a253ZWNCRmFhdUZIbDZJUHhaSVZuVkJmOUxzekJfblM4WnBfSEpzTkl6OGV5N1BrbVJNTFR5OGRRa3RHTnZIc1owd09TUS11QlpmNUdzZWRweG5UeWNUUkZyTkF0VkE4VDRB?oc=5",
+      "foundAt": "2026-12-21T17:22:36.985Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-21",
+      "time": "",
+      "place": "Bariloche",
+      "reason": "ATE bloquea el acceso al aeropuerto de Bariloche y extiende la protesta a otras tres provincias",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMERnaURKMEJQcmd1R3g4M2NFYXN6V21GQ2l1UmdzaTRpZmtJU1lKVnN4S3doNnJpV0dLdTAwNGVleTRCVG1kVEVNZTRaTTZLT0hkZEZNUFk0dzQza3VWQlg4aXh5SDRxbDZncEEzOUhLYUc2TUZTdVlPampEU2FCb0NJbnRBeWMwcGVQLXF2bkJJaGYxTVNrR1NtVU9pZXVNRXlqZFRRUURSY1d6bVJuQzJJdVVySTFxMEpjd3g4ZEFDbWNlWE9oeHZpc9IBywFBVV95cUxNMERnaURKMEJQcmd1R3g4M2NFYXN6V21GQ2l1UmdzaTRpZmtJU1lKVnN4S3doNnJpV0dLdTAwNGVleTRCVG1kVEVNZTRaTTZLT0hkZEZNUFk0dzQza3VWQlg4aXh5SDRxbDZncEEzOUhLYUc2TUZTdVlPampEU2FCb0NJbnRBeWMwcGVQLXF2bkJJaGYxTVNrR1NtVU9pZXVNRXlqZFRRUURSY1d6bVJuQzJJdVVySTFxMEpjd3g4ZEFDbWNlWE9oeHZpcw?oc=5",
+      "foundAt": "2026-12-21T17:22:38.483Z",
+      "confidence": "media"
     }
   ]
 }
