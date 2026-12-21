@@ -7,8 +7,41 @@
   <link rel="stylesheet" href="styles.v3.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-paro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 21 8v8l-9 5-9-5V8z"/><path d="M8.5 12h7"/>
+    </symbol>
+    <symbol id="i-marcha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 21V4"/><path d="M4 4h13l-3 4 3 4H4"/>
+    </symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10v4h4l5 4V6l-5 4H3z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>
+    </symbol>
+    <symbol id="i-acto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M12 11v8M8 21h8"/>
+    </symbol>
+    <symbol id="i-toma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18 12 6l9 12H3z"/><path d="M9 18h6"/>
+    </symbol>
+    <symbol id="i-piquete" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 3h6v6l3 4v11H6V13l3-4V3z"/>
+    </symbol>
+    <symbol id="i-cacerolazo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V9z"/><path d="M6 9c0-3 2-3 2-5M18 9c0-3-2-3-2-5"/>
+    </symbol>
+    <symbol id="i-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+    </symbol>
+  </svg>
+
   <header>
-    <h1>Protestas del día</h1>
+    <h1>Protestas <span class="accent">del día</span></h1>
     <p class="meta">
       <span id="updated">Cargando datos…</span>
       <span id="status" role="status"></span>
@@ -27,7 +60,8 @@
     <table>
       <thead>
         <tr>
-          <th scope="col">Hora</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Horario</th>
           <th scope="col">Lugar</th>
           <th scope="col">Tipo</th>
           <th scope="col">Motivo</th>
