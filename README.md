@@ -6,28 +6,15 @@ Incluye búsqueda en el navegador (lugar, hora, motivo o convocantes).
 ## Cómo funciona
 
 - `index.html` + `styles.css` + `app.js`: sitio estático. Descarga `data/protests.json` y la muestra.
-- `collector/fetch.mjs`: lee las fuentes de `sources.json` y normaliza las filas.
-- `collector/publish.mjs`: ejecuta el colector y, si el dato cambió, lo commitea al repo por API de GitHub.
-- `data/protests.json`: dato publicado. Empieza vacío a propósito.
+- `collector/fetch.mjs`: usa Google Noticias (6 búsquedas, últimas 48h), normaliza las filas y les asigna fecha. No lee `sources.json`.
+- `collector/publish.mjs`: fusiona las filas nuevas con las existentes (dedupe por URL/contenido), descarta filas sin fecha y commitea solo si hubo cambios. Nunca reemplaza el dataset.
+- `data/protests.json`: dato publicado.
 
 ## Datos
 
-No hay una API oficial única de protestas en Argentina. El sitio **no inventa filas**:
-si no hay fuentes configuradas, la tabla muestra "sin datos" y el colector no toca el archivo.
+No hay una API oficial única de protestas en Argentina. El sitio **no inventa filas**: el colector parte de titulares de Google Noticias y describe lo que la fuente diga.
 
-Para activar la carga automática, agregá fuentes en `sources.json`:
-
-```json
-{
-  "sources": [
-    { "name": "Mi fuente", "url": "https://.../protestas.json" }
-  ]
-}
-```
-
-Cada fuente debe devolver un array de objetos (o `{ "items": [...] }`) con campos
-`time` / `hora`, `place` / `lugar`, `reason` / `motivo` y `organizers` / `convocantes`
-(se aceptan variantes).
+La carga automática corre cada 8 horas en GitHub Actions y se fusiona con lo que ya hay. Si una fila no tiene fecha o ya está, se descarta; las existentes se conservan. `sources.json` quedó vacío y no se usa.
 
 ## Publicación automática
 
