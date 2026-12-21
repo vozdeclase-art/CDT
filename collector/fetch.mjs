@@ -99,6 +99,13 @@ function cleanTitle(title) {
 
 const confidence = ({ place, time }) => (place && time ? 'alta' : place ? 'media' : 'baja');
 
+const AR_OFFSET_MS = -3 * 3600 * 1000;
+function arDate(dateStr) {
+  const t = Date.parse(dateStr);
+  if (Number.isNaN(t)) return '';
+  return new Date(t + AR_OFFSET_MS).toISOString().slice(0, 10);
+}
+
 export async function collect() {
   const found = [];
   const seenLinks = new Set();
@@ -156,8 +163,11 @@ export async function collect() {
     const place = findPlace(text || cand.title);
     const time = findTime(text || cand.title);
     const organizers = findOrganizers(text || cand.title);
+    const date = arDate(cand.date);
+    if (!date) continue;
 
     out.push({
+      date,
       time,
       place,
       reason: cleanTitle(cand.title) || text.slice(0, 240),
