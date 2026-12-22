@@ -7,6 +7,13 @@ const SOURCE = $('source');
 const STATUS = $('status');
 const DATE_INPUT = $('date');
 const DAYLABEL = $('daylabel');
+const DAYBOARD = document.getElementById('dayboard');
+const DAYBOARD_TITLE = document.getElementById('dayboardTitle');
+const WEEK_STRIP = document.getElementById('weekStrip');
+const TIMELINE = document.getElementById('timeline');
+const LEGEND = document.getElementById('legend');
+const SIN_HORA = document.getElementById('sinHora');
+const SIN_HORA_LIST = document.getElementById('sinHoraList');
 
 window.addEventListener('error', (e) => {
   const el = STATUS || document.querySelector('.meta');
@@ -138,9 +145,37 @@ function renderTypeCell(it) {
   return td;
 }
 
-// Agregá acá el archivo por entidad para usar un logo real:
-// const LOGO_FILES = { cgt: 'logos/cgt.svg', ate: 'logos/ate.svg' };
-const LOGO_FILES = {};
+// Logos reales por entidad. Los variantes regionales (ATE Córdoba,
+// CGT Rosario, etc.) heredan el logo de la central gracias a LOGO_RULES.
+const LOGO_FILES = {
+  'cgt': 'logos/cgt.png',
+  'ate': 'logos/ate.png',
+  'uom': 'logos/uom.png',
+  'apn': 'logos/apn.png',
+  'barrios de pie': 'logos/barrios-de-pie.jpg',
+  'cta': 'logos/cta.png',
+  'cta autonoma': 'logos/cta.png',
+  'cta de los trabajadores': 'logos/cta-t.png',
+};
+
+const LOGO_DARK = new Set(['logos/cta-t.png']);
+
+const LOGO_RULES = [
+  ['logos/cta-t.png', /cta de los trabajadores/i],
+  ['logos/ate.png', /\bate\b/i],
+  ['logos/cgt.png', /\bcgt\b/i],
+  ['logos/uom.png', /\buom\b/i],
+  ['logos/apn.png', /\bapn\b/i],
+  ['logos/barrios-de-pie.jpg', /barrios de pie/i],
+  ['logos/cta.png', /\bcta\b/i],
+];
+
+function findLogo(name) {
+  const key = nameKey(name);
+  if (LOGO_FILES[key]) return LOGO_FILES[key];
+  for (const [file, re] of LOGO_RULES) if (re.test(key)) return file;
+  return null;
+}
 
 function normalizeOrgs(value) {
   if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
@@ -177,10 +212,10 @@ function monogram(name) {
 
 function orgChip(name) {
   const chip = el('span', 'org');
-  const file = LOGO_FILES[nameKey(name)];
+  const file = findLogo(name);
   if (file) {
     const img = document.createElement('img');
-    img.className = 'logo-img';
+    img.className = 'logo-img' + (LOGO_DARK.has(file) ? ' is-dark' : '');
     img.src = file;
     img.alt = '';
     img.loading = 'lazy';
@@ -220,6 +255,243 @@ function summarize(text, max = 220) {
   return { summary: t.slice(0, end).trim(), detail: t };
 }
 
+/* ---------- pan del día: semana + línea de tiempo ---------- */
+
+const TYPE_BY_LABEL = new Map(TYPE_RULES.map((rule) => [rule.label, rule]));
+const TONE_COLORS = {
+  paro: '#ff8a8a',
+  marcha: '#8ab8ff',
+  manifestacion: '#f2b52f',
+  acto: '#c08cff',
+  toma: '#5fd691',
+  piquete: '#ff9f43',
+  cacerolazo: '#ff7ab8',
+  default: '#93a1ae',
+};
+
+function parseTime(raw) {
+  const s = String(raw || '');
+  if (!s.trim()) return null;
+
+  const toMin = (h, m) => (Number(h) || 0) * 60 + (Number(m) || 0);
+  const label = () => s.slice(0, 48);
+
+  let m = s.match(/(?:desde|a\s+patr?a\s+de)\s+las\s+(\d{1,2})(?::(\d{2}))?/i);
+  if (m) return { start: toMin(m[1], m[2]), end: null, label: label() };
+
+  m = s.match(/(\d{1,2}):(\d{2})\s*(?:→|->|a|hasta)\s*[^,]*?\d{1,2}\s*\/\s*\d{1,2}\s*,?\s*(\d{1,2}):(\d{2})/i);
+  if (m) return { start: toMin(m[1], m[2]), end: toMin(m[3], m[4]), label: label() };
+
+  m = s.match(/(\d{1,2}):(\d{2})\s*(?:-|–|—|a|hasta)\s*(\d{1,2}):(\d{2})/i);
+  if (m) return { start: toMin(m[1], m[2]), end: toMin(m[3], m[4]), label: label() };
+
+  m = s.match(/(?:de\s+)?(\d{1,2})\s*(?:-|–|—|a|hasta)\s*(\d{1,2})\s*(?:hs|horas?)\b/i);
+  if (m) {
+    let start = Number(m[1]);
+    let end = Number(m[2]);
+    if (end <= start) end += 24;
+    return { start: start * 60, end: end * 60, label: label() };
+  }
+
+  m = s.match(/\bde\s+(\d{1,2})\s*(?:-|–|—|a|hasta)\s*(\d{1,2})(?!\s*\/\s*\d)/i);
+  if (m) {
+    let start = Number(m[1]);
+    let end = Number(m[2]);
+    if (end <= start) end += 24;
+    return { start: start * 60, end: end * 60, label: label() };
+  }
+
+  if (/\b24\s*(?:hs|horas?)\b/i.test(s) && !/\b\d{1,2}:\d{2}\b/.test(s)) return null;
+
+  m = s.match(/(\d{1,2})(?::(\d{2}))?\s*(?:hs|horas?)\b/i);
+  if (m) return { start: toMin(m[1], m[2]), end: null, label: label() };
+
+  m = s.match(/pasadas\s+las\s+(\d{1,2})(?::(\d{2}))?/i);
+  if (m) return { start: toMin(m[1], m[2]), end: null, label: label() };
+
+  m = s.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (m) return { start: toMin(m[1], m[2]), end: null, label: label() };
+
+  return null;
+}
+
+function fmtHour(min) {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function shorten(text, max) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, Math.max(1, max - 1)).trim()}…` : t;
+}
+
+function inRange(it, day) {
+  if (!it.date) return false;
+  if (it.date === day) return true;
+  if (it.dateEnd && day >= it.date && day <= it.dateEnd) return true;
+  return false;
+}
+
+function countsByType(items) {
+  const counts = new Map();
+  for (const it of items) {
+    const meta = typeInfo(it.type);
+    counts.set(meta.label, (counts.get(meta.label) || 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+function renderLegend(items) {
+  if (!LEGEND) return;
+  LEGEND.replaceChildren();
+  for (const [label, n] of countsByType(items)) {
+    const meta = TYPE_BY_LABEL.get(label) || { tone: 'default' };
+    const row = el('span', 'legend-item');
+    const dot = el('span', 'legend-dot');
+    dot.style.setProperty('--c', TONE_COLORS[meta.tone] || TONE_COLORS.default);
+    row.append(dot, document.createTextNode(`${label} · ${n}`));
+    LEGEND.append(row);
+  }
+}
+
+function renderWeekStrip(items) {
+  if (!WEEK_STRIP) return;
+  WEEK_STRIP.replaceChildren();
+  for (let i = -3; i <= 3; i++) {
+    const day = addDays(selectedDate, i);
+    const count = items.filter((it) => inRange(it, day)).length;
+    const d = parseISO(day);
+    const btn = el('button', 'week-day');
+    btn.type = 'button';
+    if (day === selectedDate) btn.classList.add('is-selected');
+    if (day === todayISO()) btn.classList.add('is-today');
+    btn.dataset.date = day;
+    btn.setAttribute('aria-label', `${fmtDay(day)}: ${count} actividad(es)`);
+    btn.append(
+      el('span', 'week-dow', DAYS[d.getDay()]),
+      el('span', 'week-date', String(d.getDate())),
+      el('span', 'week-count', count ? `${count} actividad(es)` : 'sin actividad'),
+    );
+    btn.addEventListener('click', () => setDate(day));
+    WEEK_STRIP.append(btn);
+  }
+}
+
+function focusRow(index) {
+  const tr = ROWS.querySelector(`tr[data-index="${index}"]`);
+  if (!tr) return;
+  tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  tr.classList.remove('is-focus');
+  void tr.offsetWidth;
+  tr.classList.add('is-focus');
+  setTimeout(() => tr.classList.remove('is-focus'), 1900);
+}
+
+function renderSinHora(items) {
+  if (!SIN_HORA) return;
+  SIN_HORA_LIST.replaceChildren();
+  if (!items.length) {
+    SIN_HORA.hidden = true;
+    return;
+  }
+  SIN_HORA.hidden = false;
+  for (const { it, index } of items) {
+    const meta = typeInfo(it.type);
+    const chip = el('button', 'sin-chip');
+    chip.type = 'button';
+    chip.classList.add('sin-' + meta.tone);
+    chip.title = `${it.place || 'Sin lugar'} · ${it.reason || ''}`;
+    chip.append(document.createTextNode(shorten(it.place || it.reason || 'Actividad sin hora', 80)));
+    chip.addEventListener('click', () => focusRow(index));
+    SIN_HORA_LIST.append(chip);
+  }
+}
+
+function renderTimeline(items) {
+  if (!TIMELINE) return;
+  TIMELINE.replaceChildren();
+
+  const timed = [];
+  const untimed = [];
+  items.forEach((it, index) => {
+    const t = parseTime(it.time);
+    if (t) timed.push({ it, index, t });
+    else untimed.push({ it, index });
+  });
+
+  if (!timed.length) {
+    const box = el('div', 'timeline-empty');
+    box.textContent = 'Sin horarios explícitos en esta carga. Verificá la lista de abajo.';
+    TIMELINE.append(box);
+    renderSinHora(untimed);
+    return;
+  }
+
+  const sorted = timed.slice().sort((a, b) => a.t.start - b.t.start || a.index - b.index);
+  const lanes = [];
+  for (const item of sorted) {
+    const start = item.t.start;
+    const end = item.t.end ?? start + 60;
+    let lane = lanes.findIndex((l) => start >= l.end);
+    if (lane === -1) {
+      lane = lanes.length;
+      lanes.push({ end });
+    } else if (end > lanes[lane].end) {
+      lanes[lane].end = end;
+    }
+    item.lane = lane;
+  }
+
+  const axis = el('div', 'timeline-axis');
+  for (let h = 0; h <= 24; h += 3) {
+    const tick = el('span', 'axis-tick', `${String(h).padStart(2, '0')}:00`);
+    tick.style.left = `${(h / 24) * 100}%`;
+    axis.append(tick);
+  }
+  TIMELINE.append(axis);
+
+  const track = el('div', 'timeline-track');
+  track.style.setProperty('--lanes', String(lanes.length));
+
+  for (const item of sorted) {
+    const lane = el('div', 'tl-lane');
+    lane.style.top = `${item.lane * 30}px`;
+
+    const left = (item.t.start / 1440) * 100;
+    const end = item.t.end ?? item.t.start + 60;
+    const width = Math.max(((end - item.t.start) / 1440) * 100, 1.8);
+    const meta = typeInfo(item.it.type);
+    const btn = el('button', `tl-event tl-${meta.tone}`);
+    btn.type = 'button';
+    btn.style.left = `${left}%`;
+    btn.style.width = `${width}%`;
+    btn.dataset.index = String(item.index);
+    btn.title = `${fmtHour(item.t.start)}${item.t.end ? '–' + fmtHour(item.t.end) : ''} · ${item.it.place || 'Sin lugar'} · ${item.it.reason || ''}`;
+    btn.append(el('span', 'tl-time', fmtHour(item.t.start)));
+    if (item.it.place) btn.append(document.createTextNode(shorten(item.it.place, 28)));
+    btn.addEventListener('click', () => focusRow(item.index));
+    lane.append(btn);
+    track.append(lane);
+  }
+
+  TIMELINE.append(track);
+  renderSinHora(untimed);
+}
+
+function renderDayboard(filtered, allItems) {
+  if (!DAYBOARD) return;
+  if (!filtered.length) {
+    DAYBOARD.hidden = true;
+    return;
+  }
+  DAYBOARD.hidden = false;
+  if (DAYBOARD_TITLE) DAYBOARD_TITLE.textContent = fmtDay(selectedDate);
+  renderLegend(filtered);
+  renderWeekStrip(allItems);
+  renderTimeline(filtered);
+}
+
 let items = [];
 let selectedDate = todayISO();
 
@@ -246,6 +518,7 @@ function render() {
   ROWS.replaceChildren();
 
   if (filtered.length === 0) {
+    if (DAYBOARD) DAYBOARD.hidden = true;
     EMPTY.hidden = false;
     EMPTY.textContent = q
       ? 'Ninguna coincidencia con esa búsqueda.'
@@ -257,8 +530,12 @@ function render() {
 
   EMPTY.hidden = true;
 
+  let rowIndex = 0;
   for (const it of filtered) {
     const tr = document.createElement('tr');
+    tr.dataset.index = String(rowIndex);
+    tr.dataset.tone = typeInfo(it.type).tone;
+    rowIndex++;
 
     tr.append(renderDateCell(it), renderTimeCell(it));
 
@@ -308,6 +585,8 @@ function render() {
 
     ROWS.append(tr);
   }
+
+  renderDayboard(filtered, items);
 }
 
 async function load() {
