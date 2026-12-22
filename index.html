@@ -57,6 +57,24 @@
   </header>
 
   <main>
+    <section class="dayboard" id="dayboard" hidden aria-labelledby="dayboardTitle">
+      <div class="dayboard-head">
+        <div>
+          <p class="eyebrow">El día, en una mirada</p>
+          <h2 id="dayboardTitle">Agenda</h2>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="week-strip" id="weekStrip" role="group" aria-label="Día a día"></div>
+      <div class="timeline-wrap">
+        <div class="timeline" id="timeline" role="group" aria-label="Cronología de las actividades del día"></div>
+      </div>
+      <div class="sin-hora" id="sinHora" hidden>
+        <p class="sin-hora-title">Sin hora cargada</p>
+        <div class="sin-hora-list" id="sinHoraList"></div>
+      </div>
+    </section>
+
     <table>
       <thead>
         <tr>
