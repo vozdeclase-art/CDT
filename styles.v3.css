@@ -587,9 +587,20 @@ tbody tr:last-child td { border-bottom: 0; }
   border: 1px dashed var(--line);
   border-radius: 999px;
   color: var(--muted);
+  font: inherit;
   font-size: .74rem;
   white-space: nowrap;
+  cursor: pointer;
 }
+
+.org-more:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(242, 181, 47, .1);
+}
+
+.org-list.is-collapsed .org:nth-child(n+4) { display: none; }
+.org-list.is-expanded .org:nth-child(n+4) { display: inline-flex; }
 
 .empty { color: var(--muted); padding: 26px 8px; text-align: center; }
 
