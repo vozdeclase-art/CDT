@@ -5,7 +5,7 @@ Incluye búsqueda en el navegador (lugar, hora, motivo o convocantes).
 
 ## Cómo funciona
 
-- `index.html` + `styles.css` + `app.js`: sitio estático. Descarga `data/protests.json` y la muestra.
+- `index.html` + `styles.v3.css` + `app.v4.js`: sitio estático (con `app.js` como espejo). Descarga `data/protests.json` y la muestra.
 - `collector/fetch.mjs`: usa Google Noticias (6 búsquedas, últimas 48h), normaliza las filas y les asigna fecha. No lee `sources.json`.
 - `collector/publish.mjs`: fusiona las filas nuevas con las existentes (dedupe por URL/contenido), descarta filas sin fecha y commitea solo si hubo cambios. Nunca reemplaza el dataset.
 - `data/protests.json`: dato publicado.
@@ -19,8 +19,17 @@ La carga automática corre cada 8 horas en GitHub Actions y se fusiona con lo qu
 ## Diseño
 
 - Columnas: Fecha, Horario, Lugar, Tipo, Motivo, Convoca y Fuente.
-- El tipo se muestra en mayúsculas con un icono: PARO, MARCHA, MANIFESTACIÓN, ACTO, TOMA/ACAMPE o PICETE.
-- Cada convocante aparece con un avatar/monograma. Para usar un logo real, agregá el archivo en `logos/` y sumá su ruta a `LOGO_FILES` en `app.v4.js`.
+- El tipo se muestra en mayúsculas con un icono: PARO, MARCHA, MANIFESTACIÓN, ACTO, TOMA/ACAMPE, PICETE, CACErolazo o SIN TIPO.
+- **Pan del día:** franja de 7 días con conteos y línea de tiempo de 24 h con los bloques de actividad. Click en un bloque o en un chip “sin hora” lleva a la fila correspondiente y la resalta.
+- Cada convocante aparece con un logo real cuando existe en `logos/` (CGT, ATE, CTA, CTA-T, UOM, APN y Barrios de Pie). Las variantes regionales (ATE Córdoba, CGT Rosario, CTA Córdoba, etc.) heredan el logo de la central. Las agrupaciones genéricas sin logo oficial quedan en monograma con color.
+- Para agregar un logo: poné el archivo en `logos/`, sumá su ruta a `LOGO_FILES` y, si es una variante, a `LOGO_RULES` en `app.v4.js`. Si el logo es blanco/transparente y necesita fondo oscuro, agregá su ruta a `LOGO_DARK`.
+
+## Archivos
+
+- `index.html`, `styles.v3.css`, `app.v4.js` — la app (`app.js` es espejo).
+- `logos/` — logos reales por entidad.
+- `data/protests.json` — dato publicado.
+- `collector/` — colector y publicación.
 
 ## Publicación automática
 
