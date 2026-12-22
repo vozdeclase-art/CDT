@@ -239,12 +239,36 @@ function renderOrgsCell(it) {
   td.dataset.label = 'Convoca';
   const orgs = normalizeOrgs(it.organizers);
   const list = el('div', 'org-list');
+
+  if (!orgs.length) {
+    list.append(el('span', 'org-name', '—'));
+    td.append(list);
+    return td;
+  }
+
   const max = 3;
+  const extra = orgs.length - max;
   orgs.slice(0, max).forEach((name) => list.append(orgChip(name)));
-  if (orgs.length > max) list.append(el('span', 'org-more', `+${orgs.length - max}`));
-  if (!orgs.length) list.append(el('span', 'org-name', '—'));
+
+  if (extra > 0) {
+    list.classList.add('is-collapsed');
+    const more = el('button', 'org-more');
+    more.type = 'button';
+    more.textContent = `+${extra}`;
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', () => {
+      const expanded = list.classList.toggle('is-expanded');
+      more.textContent = expanded ? 'ocultar' : `+${extra}`;
+      more.setAttribute('aria-expanded', String(expanded));
+    });
+    list.append(more);
+  }
+
+  // Las restantes están en el DOM pero ocultas hasta que se abre el desplegable.
+  orgs.slice(max).forEach((name) => list.append(orgChip(name)));
+
   td.append(list);
-  if (orgs.length) td.title = orgs.join(' · ');
+  td.title = orgs.join(' · ');
   return td;
 }
 
