@@ -156,12 +156,16 @@ const LOGO_FILES = {
   'cta': 'logos/cta.png',
   'cta autonoma': 'logos/cta.png',
   'cta de los trabajadores': 'logos/cta-t.png',
+  'sipreba': 'logos/sipreba.png',
+  'partido obrero': 'logos/partido-obrero.svg',
 };
 
 const LOGO_DARK = new Set(['logos/cta-t.png']);
 
 const LOGO_RULES = [
   ['logos/cta-t.png', /cta de los trabajadores/i],
+  ['logos/sipreba.png', /\bsipreba\b/i],
+  ['logos/partido-obrero.svg', /partido obrero/i],
   ['logos/ate.png', /\bate\b/i],
   ['logos/cgt.png', /\bcgt\b/i],
   ['logos/uom.png', /\buom\b/i],
