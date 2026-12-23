@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T03:54:52.695Z",
+  "updated_at": "2026-12-23T15:19:54.244Z",
   "source": "Google Noticias",
   "items": [
     {
@@ -1252,6 +1252,17 @@
       "source": "Google Noticias",
       "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNTm90SjJkZ1RCdkxQbXNqUnpRVkdZT0ZtLTU1Q3BiVTVVSlIxamEtc2NVT2FXTzc2MUZDaTJ4a1pUNnVNV3FZWkpsV3lNMFdyQWYwNWxJVTdhVVZHaTVvMlhiYl9PRWR1TDFJS0poVHVHdUZZWGpuYUFTLTlWYUREX1d0ZWZBcl9hQ2xKSWJmLVdKQ1Y0TEt6cVhrdmhYcml4STJfMzhWUEluUjM2QnBhWmZWYk4zN2V4ZkRZSzFIeDRXaWYtdE5LZWFXTXUzelA3LXliRzFzaktWaWxYTUNMWU9JaDlLVkdjLURkVA?oc=5",
       "foundAt": "2026-12-23T03:54:52.318Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-21",
+      "time": "",
+      "place": "",
+      "reason": "Argentina: CGT encabeza nueva jornada de protestas contra Gobierno de Javier Milei",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWWVaZ185VW85VUVjYmtDbW1HRHRwRzl1WXU5bUtqUFlXcVZ0ZDg4dzVMYm4zaW1qS2JlVlZQU3BsbTFXNnZBTmVaT3htVk11TVc1ZHZBTVVkZ0RENGdqcGNoSm1FY2ttS1RiczNMUUIyS1ZNWE85Y1BqYm8xeERRVTNBZmNzbkFDWTZ4OHZVS3k1b3Z4TjdtSFZRdldxOVpwcU9UY2pBZkdzbVF6NFhYMzQ5UnJNZw?oc=5",
+      "foundAt": "2026-12-23T15:19:54.083Z",
       "confidence": "baja"
     }
   ]
