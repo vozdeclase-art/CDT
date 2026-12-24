@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:19:54.244Z",
+  "updated_at": "2026-12-24T20:55:57.035Z",
   "source": "Google Noticias",
   "items": [
     {
@@ -1263,6 +1263,61 @@
       "source": "Google Noticias",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWWVaZ185VW85VUVjYmtDbW1HRHRwRzl1WXU5bUtqUFlXcVZ0ZDg4dzVMYm4zaW1qS2JlVlZQU3BsbTFXNnZBTmVaT3htVk11TVc1ZHZBTVVkZ0RENGdqcGNoSm1FY2ttS1RiczNMUUIyS1ZNWE85Y1BqYm8xeERRVTNBZmNzbkFDWTZ4OHZVS3k1b3Z4TjdtSFZRdldxOVpwcU9UY2pBZkdzbVF6NFhYMzQ5UnJNZw?oc=5",
       "foundAt": "2026-12-23T15:19:54.083Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Milei asegura que había infiltrados chilenos en protestas de jubilados en Argentina",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPN2RtZ0V6TUk2MlpEODZYR2FObENIRkNqcDVMUVhTSndKSzJiZ01lbDhLLUxQTUs3VC1HaXphOGpab240RzlOQ092WlBfd2wzczY1a2hSZGRDajRmLWJRbFJSSmtqU2tBbFVqZXRmVEo2RUd4MU9ScDJCaVNpUzM1R0FRblhGdXBPaXJxcFNvM0tLbFEzZmZHSjVuZ2xTSE5qcTdpdUZQdlZqdkItVlVVTlhvLTJoRE4xMWdIZEZucmx0WDVzRGc3eGxWZXhHbTdWQUpDRU1FRFBlS2dvN3lybHprUE83T1FjRE5NWDF5WURSd3JzamlUQw?oc=5",
+      "foundAt": "2026-12-24T20:55:56.456Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Chile presentó una protesta diplomática a la Argentina por ejercicios de Gendarmería en Campos de Hielo Sur",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPbmUtYmQyRFhiMU5UeERDRmpJRWlKaGNXaWN3dVVacG96U1ZzNFZmaXdhM1pISlc4T1BYemNhZzhFRkRCdkRkakQ3ZE5Ja1c1UlRhYmttSVVwbjFrQWtHSTdPS0xVODkzekl0Z19zeTFLNV8tRnlPNm95eHdwcGs1U1M3bHhTMWNUcmw1cnAxcG4tVXQzT0lCbEE2ODltSUw0bHRLNjRPVGpWeFRlc0J5RWpFcVpRNHNQUjN0ckhDcWtpSkpOcl9uR1VlOXJvZ2RCMGVn?oc=5",
+      "foundAt": "2026-12-24T20:55:56.582Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Chile protesta ante Argentina por patrullaje de Gendarmería en zona limítrofe en disputa (mobile)",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTVFiQks0dVdkNU9VRHQwcGFmYWZkZE81N0dMUmFnbFNLTkg5MnBoVS1aTjktSElSQTRGSEN0Zm56ZkN0S29haTRsM29UQXZtSmRRN19vZ1d3RzhVcXdCem9vLThtb1A4OUxrSVZheUFua1FzeWl5V3lrb1lhU3k3Z0U1VUQ1V3FRR3UyQnlBUnR0TWNGbWtqYmVMYk1fLXFfWWVqRkxTc0cwbVVuSTVveVIybi1BcUhsMTVOWjlGZTVpMlJkcnZ6T240OGxtc2theENyNA?oc=5",
+      "foundAt": "2026-12-24T20:55:56.689Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Cancillería envió nota de protesta a Argentina tras ingreso de gendarmes a Campos de Hielo Sur",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQRUVWbXBDSm5yMXZ2bng5UXVzSTFXeU1JRzZXakJad0gtUDRzcnJQQXUzZUxsNlhNbXNNcWFHWWFYWDJfbklyY21BNlhBaThwOXhBSU9RY0NvazV6QnJZZlU5cEQzTEFvbFBudHJSSUFEbDVJOS1paGJ5RGZEaEtaOXgzM2lqUmIwb2theXFYalNNX1ZieE9KUmJVXzVvdGk5aEk0cmE5OXNpNHozQXRDLXpBMlNlaWVUZENneUN2SDhqbkJXMzZSbEN0MzlFdFppVFdjb05BTUowUHc5R1dCbEs0aHoyOWdZVkRFaEtFdVJQMXpPaVVoQTNkU1LSAYwBQVVfeXFMTVEyN2hxUmdwNUw4UklrUFN6TkhpSkpoMFZud1VzS1FJaGJkT0NCOXU0Sm9ZSlBrclpKN3BDd0x5WTY5YXZpQXdYeGR6Ui0xOWw4NkJvMUhHS1I5dzhSUUFidF9INU1tbVA0aDdJQW5IWVQwVkVRNmVHcl9FbVl1LVpJb016YzZaMHl6SkM?oc=5",
+      "foundAt": "2026-12-24T20:55:56.919Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Cancillería envió nota de protesta a Argentina tras ingreso de gendarmes a Campos de Hielo Sur",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQY3ZyMFhyaUZPSXdIZ0t2cGd2SFFXTGtYQzBhR3pMSFJtaG14aUlDQTh6NXJ5U1hpZFphbXROUjZGay11ekltVFRXaFk2dERCVmFJRDBOTjNEZHBxUUxhT3hZdy03YUtKbEhVR2hyUHFKbzltSXJVTDcwV1AyeFJOX2xQRzZBbWdKRS10cHlxX09wSE5IYkFLRDJJOTdKV2xGdzJOX1AteldnSEE?oc=5",
+      "foundAt": "2026-12-24T20:55:57.033Z",
       "confidence": "baja"
     }
   ]
