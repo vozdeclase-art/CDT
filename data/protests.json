@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:55:57.035Z",
+  "updated_at": "2026-12-25T03:43:56.873Z",
   "source": "Google Noticias",
   "items": [
     {
@@ -1318,6 +1318,17 @@
       "source": "Google Noticias",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQY3ZyMFhyaUZPSXdIZ0t2cGd2SFFXTGtYQzBhR3pMSFJtaG14aUlDQTh6NXJ5U1hpZFphbXROUjZGay11ekltVFRXaFk2dERCVmFJRDBOTjNEZHBxUUxhT3hZdy03YUtKbEhVR2hyUHFKbzltSXJVTDcwV1AyeFJOX2xQRzZBbWdKRS10cHlxX09wSE5IYkFLRDJJOTdKV2xGdzJOX1AteldnSEE?oc=5",
       "foundAt": "2026-12-24T20:55:57.033Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-24",
+      "time": "",
+      "place": "",
+      "reason": "Chile presentó una protesta formal por el ingreso de Gendarmería argentina a Campos de Hielo Sur",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNakt1VzJJLVpTZzdpdmRpNFZ6U0VuTF9sNVBySlE3Njc1Z05SWEg2ejgxZkFaMDlBQlJ5QWtYTmotczJGNWNObEF0R3Z4cGtjSldtOURoY1poRTFwTElhYmRyb1g1VlpxLUlreENZSlQwVTI1RXlKcGY3cThNWFEwX25kdG50TE1tYzg3TjVrdml1UXpLUENjUi1hUjBOZjFEXzh5Qmx6U2tNYzBTTklnRWpwTkRlaFFlREE?oc=5",
+      "foundAt": "2026-12-25T03:43:56.306Z",
       "confidence": "baja"
     }
   ]
