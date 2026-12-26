@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T03:43:56.873Z",
+  "updated_at": "2026-12-26T19:47:32.520Z",
   "source": "Google Noticias",
   "items": [
     {
@@ -1329,6 +1329,17 @@
       "source": "Google Noticias",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNakt1VzJJLVpTZzdpdmRpNFZ6U0VuTF9sNVBySlE3Njc1Z05SWEg2ejgxZkFaMDlBQlJ5QWtYTmotczJGNWNObEF0R3Z4cGtjSldtOURoY1poRTFwTElhYmRyb1g1VlpxLUlreENZSlQwVTI1RXlKcGY3cThNWFEwX25kdG50TE1tYzg3TjVrdml1UXpLUENjUi1hUjBOZjFEXzh5Qmx6U2tNYzBTTklnRWpwTkRlaFFlREE?oc=5",
       "foundAt": "2026-12-25T03:43:56.306Z",
+      "confidence": "baja"
+    },
+    {
+      "date": "2026-12-26",
+      "time": "",
+      "place": "",
+      "reason": "Juan Carlos Baglietto y Lito Vitale anticiparon su homenaje a la canción de protesta argentina: \"Hablan de lo que sucede en la Argentina cíclicamente\"",
+      "organizers": [],
+      "source": "Google Noticias",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNU1B4RDVEOGloTkR0VmZhUF9xbEU5dHVYcVhhcjljTGFYQjdtNnl4QjhmSXFVcnI5N29PSERkYTAtVXpWWndBZ1R2TE1NQVVKQi10RERLdGRQYXBBd00xRFozTlkxWjdoOTJCZzd0di1IelhvQ1R2cE5aRVYyckx2Nl9FRVZza0F4bEVTZk1iZzFuWkJzNTJMdXJlT2pFMVFiY2hPcjJ3ajdJRGR5SzUwd01ucVllTDcybFFNUDJFMTNFMU1kU24xVjV2aklXZW1YdjljVzdXNjFpVTRidmhpQ2RSN3daVkpNRGRnMVA4R3VCZ3dIZG9YUTZCV21za2c?oc=5",
+      "foundAt": "2026-12-26T19:47:31.950Z",
       "confidence": "baja"
     }
   ]
